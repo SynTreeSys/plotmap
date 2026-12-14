@@ -17,7 +17,7 @@
 path.from <- gsub("Plot_map", "WP1_Data_harmonization/data/derived-data/database", 
                   here::here())
 list.files(path.from) # chose the most up-to-date version and change below
-version.name <- "syntreesys_dataset_version_0.0.7.rds"
+version.name <- "syntreesys_dataset_version_0.0.8.rds"
 
 path.from1 <- file.path(path.from, version.name)
 path.to <- here::here(list("data", version.name))
@@ -41,7 +41,8 @@ plots_sf <- sf::st_as_sf(x = plots[, c("plotLongitude", "plotLatitude", "network
 plots_sf$network[plots_sf$network %in% "Botropandes"] <- "ForestPlots"
 rep_these <- plots_sf$network %in% c("GuatemalaPlots", "ManabiPlots", 
                                      "MisionesPlots", "SanEmilio",
-                                     "GolfoDulcePlots")
+                                     "GolfoDulcePlots", "CaribbeanPlots",
+                                     "CatimbauPlots", "FortunaPlots")
 plots_sf$network[rep_these] <- "Miscellaneous"
 
 library(RColorBrewer)
@@ -51,7 +52,8 @@ library(RColorBrewer)
 # preparing and rendering the map
 col.f <- function (n) { brewer.pal((n), "Set3") }
 legendas <- leafpop::popupTable(plots_sf,
-                                zcol = c("network", "plotID"),
+                                zcol = c("network"),
+                                # zcol = c("network", "plotID"),
                                 feature.id = FALSE,
                                 row.numbers = FALSE)
 
